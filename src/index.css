@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background: radial-gradient(circle at 20% 0%, #0e1938 0%, #050814 55%, #02040a 100%);
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom 3D depth glassmorphism panels */
+.panel-3d {
+  background: linear-gradient(145deg, rgba(15, 23, 46, 0.88), rgba(8, 12, 28, 0.94));
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow:
+    0 20px 45px -15px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 30px -10px rgba(34, 211, 238, 0.12);
+  backdrop-filter: blur(16px);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.panel-3d:hover {
+  border-color: rgba(56, 189, 248, 0.36);
+  box-shadow:
+    0 24px 50px -12px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 35px -8px rgba(34, 211, 238, 0.22);
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.tilt-card {
+  transform: rotateX(1.5deg) rotateY(-1.5deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tilt-card:hover {
+  transform: rotateX(0deg) rotateY(0deg) translateY(-3px);
+}
+
+/* Glowing scanline / rail pulse */
+@keyframes railPulse {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.rail-pulse-bar {
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.6), rgba(245, 158, 11, 0.6), transparent);
+  background-size: 200% 100%;
+  animation: railPulse 3.5s linear infinite;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #060a17;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

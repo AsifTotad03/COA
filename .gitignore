@@ -1,0 +1,11 @@
+node_modules/
+dist/
+
+# Runtime-generated SQLite database and journal files
+data/*.db
+data/*.db-*
+
+.env
+.env.*
+!.env.example
+*.log
